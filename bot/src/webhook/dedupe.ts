@@ -59,15 +59,16 @@ export function eventKey(
     return `msg_${messageId}`;
   }
 
-  return `fallback_${from}_${text}_${Date.now()}`;
+  const normalized = `${from}:${text}`.toLowerCase().trim();
+  return `fallback_${normalized}`;
 }
 
 const crossChannel = new Map<string, number>();
 const CROSS_CHANNEL_MS = 3000;
 
 /** @c.us y @lid del mismo mensaje llegan casi al mismo tiempo. */
-export function isDuplicateCrossChannel(text: string): boolean {
-  const key = text.toLowerCase().trim();
+export function isDuplicateCrossChannel(from: string, text: string): boolean {
+  const key = `${from}:${text}`.toLowerCase().trim();
   const now = Date.now();
 
   for (const [id, ts] of crossChannel) {

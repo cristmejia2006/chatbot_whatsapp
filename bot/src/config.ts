@@ -69,7 +69,7 @@ export const config = {
   },
   openwa: {
     url: (process.env.OPENWA_URL ?? "http://localhost:2785").replace(/\/$/, ""),
-    apiKey: process.env.OPENWA_API_KEY ?? "dev-admin-key",
+    apiKey: process.env.OPENWA_API_KEY?.trim() || "dev-admin-key",
     sessionName: process.env.OPENWA_SESSION_NAME ?? "restaurante",
     sessionId: process.env.OPENWA_SESSION_ID ?? "",
   },

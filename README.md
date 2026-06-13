@@ -23,6 +23,14 @@ Bot de pedidos para cevichería peruana conectado a WhatsApp vía [OpenWA](https
 
 ---
 
+## Cambios recientes
+
+- Ajuste en `bot/src/config.ts` para que `OPENWA_API_KEY` sea aceptado aunque tenga espacios en blanco.
+- Corrección de deduplicación de mensajes en `bot/src/webhook/dedupe.ts` y `bot/src/webhook/handler.ts` para manejar correctamente eventos duplicados desde canales cruzados.
+- Documentación actualizada para el entorno de OpenWA en Windows y el uso de Docker Compose si los scripts de shell no funcionan.
+
+---
+
 ## Pasos de instalación (orden completo)
 
 ### 1. Clonar e instalar
@@ -33,6 +41,8 @@ cd chatbot-whatsapp
 cp .env.example .env
 cd bot && npm install && cd ..
 ```
+
+> Asegúrate de tener un archivo `.env` en la raíz del proyecto y que `FIREBASE_SERVICE_ACCOUNT` apunte al JSON descargado.
 
 ### 2. Firebase
 
@@ -71,6 +81,13 @@ chmod +x scripts/*.sh
 ./scripts/setup-openwa.sh
 ./scripts/register-webhook.sh
 ./scripts/show-qr.sh
+```
+
+> En Windows, si los scripts de shell no se ejecutan, usa Docker Compose desde `openwa-gateway`:
+
+```powershell
+cd openwa-gateway
+docker compose -f docker-compose.dev.yml up -d --build --force-recreate
 ```
 
 Escanea el QR (`qr-whatsapp.png`) con el WhatsApp del **negocio** (número dedicado al bot).

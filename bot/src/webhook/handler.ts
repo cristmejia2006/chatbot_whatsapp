@@ -79,7 +79,7 @@ export async function handleWebhook(
     return { status: 200, body: "OK" };
   }
 
-  if (isDuplicateCrossChannel(text)) {
+  if (isDuplicateCrossChannel(data.from, text)) {
     console.log(`Mensaje duplicado ignorado (cross: "${text}")`);
     return { status: 200, body: "OK" };
   }
