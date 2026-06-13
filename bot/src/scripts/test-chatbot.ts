@@ -4,7 +4,7 @@ import { loadMenu, getMenu } from "../menu/data.js";
 import { sendTextMessage } from "../openwa/client.js";
 import { loadRestaurantProfile, getRestaurantProfile } from "../restaurant/profile.js";
 
-const TEST_CHAT = "51933240664@c.us"; // Admin — recibe la prueba en su WhatsApp
+const TEST_CHAT = "51992704990@c.us"; // Admin — recibe la prueba en su WhatsApp
 
 async function run(): Promise<void> {
   if (!isFirebaseEnabled()) {
@@ -43,7 +43,7 @@ async function run(): Promise<void> {
     await sleep(1500);
   }
 
-  console.log("Prueba completa. Revisa WhatsApp del admin (933240664).");
+  console.log("Prueba completa. Revisa WhatsApp del admin (992704990).");
 }
 
 function sleep(ms: number): Promise<void> {

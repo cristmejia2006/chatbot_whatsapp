@@ -40,17 +40,17 @@ git clone git@github.com:carevalojesus/chatbot-whatsapp.git
 cd chatbot-whatsapp
 cp .env.example .env
 cd bot && npm install && cd ..
-```
-
-> Asegúrate de tener un archivo `.env` en la raíz del proyecto y que `FIREBASE_SERVICE_ACCOUNT` apunte al JSON descargado.
-
-### 2. Firebase
-
-1. [Firebase Console](https://console.firebase.google.com/) → **Project settings** → **Service accounts**
-2. **Generate new private key** → guardar como `firebase-service-account.json` en la **raíz del repo**
-3. Verificar `.env`:
-
 ```env
+RESTAURANT_SERVICE_ACCOUNT=./firebase-service-account.json
+RESTAURANT_PROJECT_ID=chatbot-restaurante-40e94
+RESTAURANT_NAME="La Curva del Paraíso"
+RESTAURANT_ID=la-curva-del-paraiso
+RESTAURANT_ADMIN_PHONE=992704990
+RESTAURANT_ADMIN_CHAT_IDS=51992704990@c.us
+RESTAURANT_SCHEDULE="Mar–Dom 11:00 – 17:00 (cerrado lunes)"
+RESTAURANT_DELIVERY_ZONE="Surco, Miraflores y alrededores"
+RESTAURANT_CURRENCY=PEN
+```
 FIREBASE_SERVICE_ACCOUNT=./firebase-service-account.json
 FIREBASE_PROJECT_ID=chatbot-restaurante-40e94
 RESTAURANT_NAME="La Curva del Paraíso"
@@ -166,7 +166,7 @@ restaurants/
 
 ### Comandos admin (WhatsApp)
 
-Desde el número admin (`933240664`) escribe al bot:
+Desde el número admin (`992704990`) escribe al bot:
 
 | Comando | Acción |
 |---------|--------|
@@ -262,6 +262,6 @@ Si no hay `firebase-service-account.json`, el bot usa **memoria local** (pedidos
 ## Notas
 
 - OpenWA usa WhatsApp Web (no oficial). Usa un número dedicado al negocio.
-- El admin (`933240664`) recibe WhatsApp con cada pedido nuevo.
+- El admin (`992704990`) recibe WhatsApp con cada pedido nuevo.
 - El webhook debe usar `127.0.0.1`, no `localhost`.
 - **Nunca subas** `firebase-service-account.json` ni `.env` a GitHub.

@@ -51,7 +51,7 @@ export const config = {
     id: process.env.RESTAURANT_ID ?? "la-curva-del-paraiso",
     name: process.env.RESTAURANT_NAME ?? "La Curva del Paraíso",
     deliveryFee: Number(process.env.DELIVERY_FEE ?? 8),
-    adminPhone: normalizeAdminPhone(process.env.RESTAURANT_ADMIN_PHONE ?? "933240664"),
+    adminPhone: normalizeAdminPhone(process.env.RESTAURANT_ADMIN_PHONE ?? "992704990"),
     adminWhatsAppId: "",
     adminChatIds: [] as string[],
     schedule: process.env.RESTAURANT_SCHEDULE ?? "Lun–Dom 11:00 – 22:00",

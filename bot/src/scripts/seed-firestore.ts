@@ -33,7 +33,7 @@ async function seed(): Promise<void> {
   await initFirebase();
 
   const adminPhone = normalizePhone(
-    process.env.RESTAURANT_ADMIN_PHONE ?? "933240664",
+    process.env.RESTAURANT_ADMIN_PHONE ?? "992704990",
   );
 
   const profile: RestaurantProfile = {
